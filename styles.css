@@ -230,6 +230,7 @@ button:not(.discord-status-trigger):not(.basicButton) {
     font-size: 24px;
     font-weight: bold;
     margin: 0 auto;
+    text-align: center;
 }
 
 .site-search {
