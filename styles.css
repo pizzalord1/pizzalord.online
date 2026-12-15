@@ -1416,20 +1416,8 @@ pre {
 }
 
 .drawer-group h3 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     margin: 0 0 8px;
     font-size: 18px;
-}
-
-.drawer-group h3 span {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    background: rgb(220, 220, 220);
-    border-radius: 50%;
 }
 
 .drawer-group a,
