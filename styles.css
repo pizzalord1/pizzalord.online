@@ -1184,7 +1184,7 @@ pre {
     --site-color-charcoal: rgb(46, 46, 46);
     --site-color-black: rgb(0, 0, 0);
     --site-color-white: rgb(255, 255, 255);
-    --site-color-drawer: rgb(232, 229, 239);
+    --site-color-drawer: rgb(247, 249, 227);
     --site-space-small: 8px;
     --site-space-medium: 16px;
     --site-space-large: 24px;
@@ -1370,6 +1370,7 @@ pre {
     color: var(--site-color-black);
     background: var(--site-color-drawer);
     border: 0;
+    border-radius: 20px 0 0 20px;
     box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3);
 }
 
