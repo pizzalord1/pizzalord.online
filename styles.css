@@ -1583,6 +1583,12 @@ pre {
 
 @media (max-width: 500px) {
     .site-brand {
+        font-size: clamp(16px, 4.5vw, 20px);
+    }
+}
+
+@media (max-width: 360px) {
+    .site-brand {
         flex-direction: column;
         justify-content: center;
         gap: 4px;
