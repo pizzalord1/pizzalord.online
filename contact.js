@@ -15,6 +15,7 @@ const allowedContactPhotoTypes = ["image/jpeg", "image/png", "image/webp"];
 let selectedContactPhoto = null;
 let turnstileWidgetId;
 let turnstileLoadPromise;
+let contactDialogReturnFocus = contactTrigger;
 let contactDialogClosing = false;
 let contactDialogCloseAnimationEnd;
 let contactDialogCloseTimeout;
@@ -73,7 +74,7 @@ async function prepareContactPhoto(file, type) {
             throw new Error("Your browser could not prepare the WebP photo. Please choose a JPEG or PNG instead.");
         }
 
-        context.fillStyle = "#fff";
+        context.fillStyle = "rgb(255, 255, 255)";
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
         const jpeg = await new Promise((resolve, reject) => {
@@ -183,6 +184,9 @@ function loadTurnstile() {
 
 contactTrigger.addEventListener("click", async () => {
     contactStatus.textContent = "";
+    contactDialogReturnFocus = document.activeElement && document.activeElement !== document.body
+        ? document.activeElement
+        : contactTrigger;
     contactDialog.showModal();
     contactTrigger.setAttribute("aria-expanded", "true");
 
@@ -250,7 +254,13 @@ contactDialog.addEventListener("close", () => {
     contactDialog.classList.remove("is-closing");
     contactDialogClosing = false;
     contactTrigger.setAttribute("aria-expanded", "false");
-    contactTrigger.focus();
+    const returnFocus = contactDialogReturnFocus;
+    contactDialogReturnFocus = contactTrigger;
+    if (returnFocus && returnFocus.isConnected && !(returnFocus.closest("dialog") && !returnFocus.closest("dialog").open)) {
+        returnFocus.focus();
+    } else {
+        contactTrigger.focus();
+    }
 });
 
 contactDialog.addEventListener("click", (event) => {

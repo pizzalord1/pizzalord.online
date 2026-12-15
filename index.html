@@ -3,7 +3,7 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="theme-color" content="#008080">
+   <meta name="theme-color" content="rgb(0, 128, 128)">
    <script src="error-log.js" defer></script>
    <meta name="description" content="Welcome to Pizzalord.online - you can download my minecraft worlds here and view other links i have listed here.">
    <link rel="preload" as="image" href="IMG_4303-275.webp" imagesrcset="IMG_4303-160.webp 160w, IMG_4303-275.webp 275w, IMG_4303-320.webp 320w, IMG_4303-463.webp 463w" imagesizes="(max-width: 510px) 157px, (max-width: 945px) 30.25vw, 292px" fetchpriority="high">
@@ -20,11 +20,45 @@
 </head>
 
 
-<body>
+<body class="home-page">
    <div class="compatibility-notice" id="browserCompatibilityNotice" role="status">Compatibility notice: Some interactive features may not work. Enable JavaScript or try a newer browser if something is missing</div>
    <script src="compatibility.js" defer></script>
    <a class="skip-link" href="#main-content">Skip to main content</a>
    <header class="main-box">
+       <nav class="site-navbar" aria-label="Main navigation">
+           <a class="site-brand" href="index.html" aria-label="Pizzalord.online home">
+               <img class="site-brand-icon" src="favicon.jpg" alt="" width="32" height="32">
+               <span>Pizzalord.online</span>
+           </a>
+           <div class="site-navbar-links" aria-label="Featured links">
+               <a href="AboutMe.html">About me</a>
+               <a href="https://github.com/pizzalord1/Pizzalord1">View my code</a>
+               <button type="button" data-open-contact>Contact me</button>
+               <a href="socials.html">My socials</a>
+               <a href="discord-bots.html">My Discord bots</a>
+           </div>
+           <div class="site-navbar-actions">
+               <button class="navbar-icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false">
+                   <span class="hamburger-icon" aria-hidden="true"></span>
+               </button>
+               <button class="navbar-icon-button search-toggle" id="searchToggle" type="button" aria-label="Open site search" aria-controls="siteSearchPanel" aria-expanded="false">
+                   <span aria-hidden="true">🔍</span>
+               </button>
+           </div>
+       </nav>
+       <div class="site-search-panel" id="siteSearchPanel" hidden>
+           <div class="site-search">
+               <form class="site-search-form" id="siteSearchForm" role="search">
+                   <label class="site-search-label" for="siteSearchInput">Search the website</label>
+                   <input class="site-search-input" id="siteSearchInput" type="search" placeholder="Search the website" autocomplete="off">
+                   <button class="basicButton site-search-button" type="submit">Search</button>
+               </form>
+               <p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+               <ul class="site-search-results" id="siteSearchResults" aria-label="Search results" hidden></ul>
+           </div>
+       </div>
+   </header>
+   <main id="main-content">
        <div class="website-carousel" role="region" aria-roledescription="carousel" aria-label="Cat photos">
            <input class="carousel-slide-toggle" type="radio" name="cat-photo-slide" id="catPhotoSlide1" aria-label="Show slide 1 of 4: Omlette" aria-controls="catPhotoPanel1" checked>
            <input class="carousel-slide-toggle" type="radio" name="cat-photo-slide" id="catPhotoSlide2" aria-label="Show slide 2 of 4: Junior" aria-controls="catPhotoPanel2">
@@ -78,49 +112,47 @@
                <label class="carousel-control-next next-slide-1" for="catPhotoSlide1"></label>
            </div>
        </div>
-       <h1 class="world">Welcome to Pizzalord.online</h1>
-       <div class="site-search">
-           <form class="site-search-form" id="siteSearchForm" role="search">
-               <label class="site-search-label" for="siteSearchInput">Search this site</label>
-               <input class="site-search-input" id="siteSearchInput" type="search" placeholder="Search my site" autocomplete="off">
-               <button class="basicButton site-search-button" type="submit">Search</button>
-           </form>
-           <p class="site-search-status" id="siteSearchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-           <ul class="site-search-results" id="siteSearchResults" aria-label="Search results" hidden></ul>
-       </div>
-   </header>
-  
-   <main class="links home-links" id="main-content">
-       <a class="basicButton" href="Minecraft Worlds.html" >Download my Minecraft World</a>
-   <a class="basicButton" href="linkshrub.html" >Link.shrub /!\ under construction /!\</a>
-    <a class="basicButton access-denied-link" href="access-denied.html">Access Denied</a>
-       <a class="basicButton" href="socials.html" >My socials</a>
-       <a class="basicButton" href="oldprocessinglinks.html" >Old processing projects</a>
-       <a class="basicButton" href="capstoneprojects.html" >Capstone Projects</a>
    </main>
+
+   <dialog class="site-drawer" id="siteDrawer" aria-labelledby="siteDrawerTitle">
+       <div class="site-drawer-header">
+           <h2 id="siteDrawerTitle">Explore Pizzalord.online</h2>
+           <button class="navbar-icon-button drawer-close basicButton" id="drawerClose" type="button" aria-label="Close navigation menu">×</button>
+       </div>
+       <nav class="site-drawer-links" aria-label="All website links">
+           <section class="drawer-group">
+               <h3><span>A</span> About me</h3>
+               <a class="basicButton" href="AboutMe.html">About me</a>
+           </section>
+           <section class="drawer-group">
+               <h3><span>B</span> View my code</h3>
+               <a class="basicButton" href="https://github.com/pizzalord1/Pizzalord1">Website source code</a>
+               <a class="basicButton" href="Minecraft Worlds.html">Minecraft Worlds</a>
+               <a class="basicButton" href="oldprocessinglinks.html">Old Processing projects</a>
+               <a class="basicButton" href="capstoneprojects.html">Capstone Projects</a>
+               <a class="basicButton" href="moving-ball.html">Moving Ball Animation</a>
+               <a class="basicButton" href="screwdriver.html">Screwdriver Game</a>
+               <a class="basicButton" href="pokeball.html">Poké Ball Project</a>
+               <a class="basicButton" href="linkshrub.html">Link.shrub</a>
+               <a class="basicButton" href="access-denied.html">Access Denied</a>
+           </section>
+           <section class="drawer-group">
+               <h3><span>C</span> Contact me</h3>
+               <button class="basicButton" id="contactTrigger" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contactDialog" aria-expanded="false">Open contact form</button>
+           </section>
+           <section class="drawer-group">
+               <h3><span>D</span> My socials</h3>
+               <a class="basicButton" href="socials.html">Social media links</a>
+           </section>
+           <section class="drawer-group">
+               <h3><span>E</span> My Discord bots</h3>
+               <a class="basicButton" href="discord-bots.html">Discord bots</a>
+           </section>
+       </nav>
+   </dialog>
 
     <footer class="site-footer">
         <div class="site-footer-content">
-            <nav class="site-footer-links" aria-label="Footer navigation">
-                <div class="site-footer-link">
-                    <a class="basicButton" href="AboutMe.html">About me</a>
-                </div>
-                <div class="site-footer-link">
-                    <a class="basicButton" href="https://github.com/pizzalord1/Pizzalord1">View my code</a>
-                </div>
-                <div class="site-footer-link">
-                    <button class="basicButton contact-trigger" id="contactTrigger" type="button" aria-haspopup="dialog" aria-controls="contactDialog" aria-expanded="false">Contact me</button>
-                </div>
-                <div class="site-footer-link">
-                    <a class="basicButton" href="discord-bots.html">Discord bots</a>
-                </div>
-                <div class="site-footer-link">
-                    <a class="basicButton" href="#">soon to be added</a>
-                    </div>
-                    <div class="site-footer-link">
-                    <a class="basicButton" href="#">soon to be added</a>
-                    </div>
-            </nav>
             <p class="site-footer-credit"><b>2026 by Xavier</b></p>
         </div>
    </footer>
@@ -167,6 +199,7 @@
         </div>
     </dialog>
     <script src="search.js" defer></script>
+    <script src="generalui.js" defer></script>
     <script src="photo-description.js" defer></script>
     <script src="contact.js" defer></script>
 
