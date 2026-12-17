@@ -610,6 +610,10 @@ pre {
         padding-bottom: 0;
     }
 
+    .home-page .website-photo {
+        max-height: min(80svh, calc(100svh - 220px));
+    }
+
     h1 {
         font-size: clamp(24px, 7vw, 32px);
         overflow-wrap: anywhere;
@@ -1383,7 +1387,9 @@ pre {
 }
 
 .site-drawer::backdrop {
-    background: rgba(0, 0, 0, 0.55);
+    background: transparent;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     animation: drawer-backdrop-in var(--drawer-animation-duration) ease-out both;
 }
 
